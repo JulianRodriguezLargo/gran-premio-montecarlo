@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Resultados que genera el programa
+resultados/
+
+# Programa opcional para jugar por Internet (se descarga aparte, pesa bastante)
+cloudflared*
+Cloudflared*
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Archivos que crea PyInstaller
+build/
+dist/
+*.spec
+GranPremioMonteCarlo.exe

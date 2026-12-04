@@ -19,8 +19,15 @@ echo Instalando PyInstaller y Pygame...
 %PY% -m pip install --upgrade pyinstaller
 %PY% -c "import pygame" >nul 2>nul
 if errorlevel 1 ( %PY% -m pip install pygame || %PY% -m pip install pygame-ce )
+rem Si cloudflared esta en esta carpeta, se mete DENTRO del .exe (modo salon por Internet)
+set CF=
+set EXTRA=
+for %%F in (cloudflared*.exe) do set "CF=%%F"
+if defined CF set EXTRA=--add-binary "%CF%;."
+if defined CF echo Se incluye cloudflared dentro del .exe: el modo por Internet no necesitara nada aparte.
+if not defined CF echo No hay cloudflared en esta carpeta: el .exe se crea sin el modo por Internet incluido.
 echo Empaquetando el juego...
-%PY% -m PyInstaller --noconfirm --clean --onefile --windowed --name GranPremioMonteCarlo --icon icono.ico --add-data "salon.html;." --add-data "icono.png;." --exclude-module pkg_resources main.py
+%PY% -m PyInstaller --noconfirm --clean --onefile --windowed --name GranPremioMonteCarlo --icon icono.ico --add-data "salon.html;." --add-data "icono.png;." %EXTRA% --exclude-module pkg_resources main.py
 if errorlevel 1 (
   echo Hubo un error al crear el .exe. Revisa los mensajes de arriba.
   pause

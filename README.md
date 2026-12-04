@@ -915,6 +915,7 @@ Con la semilla 2026:
 | `http.server`, `threading`, `json` (biblioteca estándar) | Servidor web local del modo salón. |
 | HTML, CSS y JavaScript, sin librerías | Página que se abre en el celular. |
 | `qrcodegen` (Project Nayuki, MIT) | Generación del código QR, en Python puro. |
+| `cloudflared` (Cloudflare, Apache 2.0) | Túnel opcional del modo salón por Internet; viene dentro del `.exe`. |
 | `csv`, `html`, `webbrowser` (biblioteca estándar) | Exportación a Excel e informe automático. |
 | Sintetizador de voz del sistema | Voz de los comentaristas (Windows, macOS y Linux). |
 | **PyInstaller** y **GitHub Actions** | Creación del ejecutable `.exe` para Windows. |
@@ -966,7 +967,7 @@ usan las pantallas del juego, del laboratorio y del salón.
 | `laboratorio.py` | Las cinco pestañas del laboratorio, explicaciones y exportación | 714 |
 | `pista.py`, `arte.py`, `efectos.py`, `ui.py` | Hipódromo, caballos, fuegos artificiales, botones y gráficas, todo dibujado por código | 1.269 |
 | `sonido.py`, `comentarios.py` | Sonidos y música sintetizados, voz y los dos comentaristas | 859 |
-| `salon.py` | Sala, apuestas, pagos, préstamos y servidor web local | 656 |
+| `salon.py` | Sala, apuestas, pagos, préstamos y servidor web local | 664 |
 | `salon.html` | Página del celular | 405 |
 | `escena_salon.py` | Pantallas del modo salón y apuesta manual | 768 |
 | `informe.py` | Informe automático y conclusiones calculadas | 422 |
@@ -1498,8 +1499,11 @@ python main.py
 
 - **En un computador con Windows y Python:** doble clic en `crear_exe.bat`. Tarda unos minutos y deja
   `GranPremioMonteCarlo.exe` en la carpeta del proyecto. Ese archivo se puede copiar a cualquier computador con Windows.
+  Si en la carpeta está cloudflared (`cloudflared.exe` o `cloudflared-windows-amd64.exe`), el `.bat` lo mete **dentro**
+  del `.exe`, y el modo salón por Internet funciona sin nada aparte.
 - **Desde GitHub, sin instalar nada:** pestaña **Actions → Crear .exe para Windows → Run workflow**. Al terminar, el
-  `.exe` se descarga desde *Artifacts*. Al publicar un *release*, el `.exe` se adjunta solo.
+  `.exe` se descarga desde *Artifacts*. Al publicar un *release*, el `.exe` se adjunta solo. En GitHub, cloudflared se
+  descarga de su página oficial y se incluye automáticamente dentro del `.exe`.
 
 ### La primera vez
 
@@ -1518,8 +1522,12 @@ botón **Por Internet** del modo salón publica la sala con un *túnel rápido* 
 hace falta crear una cuenta ni configurar nada: el programa recibe una dirección `https://….trycloudflare.com` y **el
 QR cambia solo** a esa dirección, que funciona desde cualquier red, incluso con datos móviles.
 
-Para eso se necesita el programa gratuito **cloudflared** (un solo archivo). No viene incluido en el juego porque es de
-otra empresa y pesa bastante.
+Para eso se usa el programa gratuito **cloudflared**, de Cloudflare.
+
+> [!NOTE]
+> **Con el `.exe` de [Releases](https://github.com/JulianRodriguezLargo/gran-premio-montecarlo/releases/latest) no hay
+> que hacer nada:** cloudflared ya viene dentro del ejecutable. Basta con pulsar **Por Internet**. Los pasos de abajo
+> son solo para ejecutar el juego con Python o para un `.exe` creado sin cloudflared.
 
 1. Abrir la página de descargas de cloudflared: <https://github.com/cloudflare/cloudflared/releases/latest>.
 2. En la sección **Assets**, descargar el archivo que corresponde al sistema:
@@ -1792,6 +1800,8 @@ Sistemas, noveno semestre · 2026.
 
 - Código del proyecto bajo licencia [MIT](LICENSE).
 - Generador de códigos QR `qrcodegen.py`: Project Nayuki, licencia MIT.
+- [cloudflared](https://github.com/cloudflare/cloudflared): Cloudflare, Inc., licencia Apache 2.0. No está en el
+  repositorio; se incluye sin cambios dentro del ejecutable para el modo salón por Internet.
 - [Pygame](https://www.pygame.org/): biblioteca de código abierto (licencia LGPL), usada para los gráficos y el sonido.
 - Los gráficos, sonidos y música del juego se generan por código y son originales del proyecto.
 

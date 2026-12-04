@@ -493,7 +493,8 @@ class Tunel:
     Si la red Wi-Fi no deja que los celulares vean al computador, se puede
     publicar el juego en Internet con un "túnel" gratuito de Cloudflare.
     Requiere el programa cloudflared (un solo archivo): se busca junto al juego
-    (o al .exe), en la carpeta de Descargas o instalado en el sistema.
+    (o al .exe), DENTRO del .exe (si se incluyó al crearlo), en la carpeta de
+    Descargas o instalado en el sistema.
     El túnel da una dirección https://....trycloudflare.com
     """
 
@@ -511,10 +512,16 @@ class Tunel:
         self._proceso = None
 
     @staticmethod
+    def propias() -> list:
+        """Carpetas del propio juego: donde está, y la interna del .exe (si viene incluido)."""
+        interna = getattr(sys, "_MEIPASS", None)       # solo existe dentro del .exe
+        return [CARPETA] + ([interna] if interna else [])
+
+    @staticmethod
     def carpetas() -> list:
-        """Carpetas donde se busca: la del juego, desde donde se abrió y Descargas."""
+        """Carpetas donde se busca: las del juego, desde donde se abrió y Descargas."""
         casa = os.path.expanduser("~")
-        lista = [CARPETA, os.getcwd(), os.path.join(casa, "Downloads"), os.path.join(casa, "Descargas")]
+        lista = Tunel.propias() + [os.getcwd(), os.path.join(casa, "Downloads"), os.path.join(casa, "Descargas")]
         vistas, unicas = set(), []
         for c in lista:
             clave = os.path.normcase(os.path.abspath(c))
@@ -530,8 +537,9 @@ class Tunel:
         (por ejemplo cloudflared-windows-amd64.exe). Devuelve su ruta o None.
         """
         windows = sys.platform.startswith("win")
+        propias = {os.path.normcase(os.path.abspath(c)) for c in Tunel.propias()}
         for carpeta in Tunel.carpetas():
-            junto_al_juego = os.path.normcase(os.path.abspath(carpeta)) == os.path.normcase(os.path.abspath(CARPETA))
+            junto_al_juego = os.path.normcase(os.path.abspath(carpeta)) in propias
             try:
                 nombres = sorted(os.listdir(carpeta))
             except OSError:

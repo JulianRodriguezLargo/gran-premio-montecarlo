@@ -13,7 +13,7 @@
 [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-F2C230)](LICENSE)
 [![Última versión](https://img.shields.io/github/v/release/JulianRodriguezLargo/gran-premio-montecarlo?label=versi%C3%B3n)](https://github.com/JulianRodriguezLargo/gran-premio-montecarlo/releases/latest)
 
-**[⬇️ Descargar para Windows (.exe)](https://github.com/JulianRodriguezLargo/gran-premio-montecarlo/releases/latest)** · no necesita instalar Python
+**[⬇️ Descargar para Windows (.exe)](https://github.com/JulianRodriguezLargo/gran-premio-montecarlo/releases/latest)** · no se necesita instalar Python
 
 Proyecto final de **Modelos y Simulación** · Ingeniería de Sistemas · Noveno semestre · 2026
 

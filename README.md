@@ -1431,16 +1431,15 @@ gran-premio-montecarlo/
 
 ### Obtener el proyecto
 
-El repositorio es **privado**: para verlo hay que haber sido invitado como colaborador.
+Repositorio: <https://github.com/JulianRodriguezLargo/gran-premio-montecarlo>
 
 - **Descargar ZIP:** en la página del repositorio, botón verde **Code → Download ZIP**, y descomprimir.
 - **Con git:**
 
   ```bash
-  git clone https://github.com/<usuario>/gran-premio-montecarlo.git
+  git clone https://github.com/JulianRodriguezLargo/gran-premio-montecarlo.git
+  cd gran-premio-montecarlo
   ```
-
-  Cambiar `<usuario>` por la cuenta dueña del repositorio. Git pedirá iniciar sesión en GitHub.
 
 ### Opción A — Ejecutable para Windows (sin instalar Python)
 
@@ -1470,8 +1469,7 @@ python main.py
 - **En un computador con Windows y Python:** doble clic en `crear_exe.bat`. Tarda unos minutos y deja
   `GranPremioMonteCarlo.exe` en la carpeta del proyecto. Ese archivo se puede copiar a cualquier computador con Windows.
 - **Desde GitHub, sin instalar nada:** pestaña **Actions → Crear .exe para Windows → Run workflow**. Al terminar, el
-  `.exe` se descarga desde *Artifacts*. Al publicar un *release*, el `.exe` se adjunta solo. En un repositorio privado
-  esto usa los minutos gratuitos de GitHub Actions de la cuenta.
+  `.exe` se descarga desde *Artifacts*. Al publicar un *release*, el `.exe` se adjunta solo.
 
 ### La primera vez
 

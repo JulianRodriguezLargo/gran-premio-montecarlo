@@ -11,6 +11,9 @@
 ![Windows · macOS · Linux](https://img.shields.io/badge/Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-555555)
 ![Modelo: biblioteca estándar](https://img.shields.io/badge/modelo-solo%20biblioteca%20est%C3%A1ndar-0A7EA4)
 [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-F2C230)](LICENSE)
+[![Última versión](https://img.shields.io/github/v/release/JulianRodriguezLargo/gran-premio-montecarlo?label=versi%C3%B3n)](https://github.com/JulianRodriguezLargo/gran-premio-montecarlo/releases/latest)
+
+**[⬇️ Descargar para Windows (.exe)](https://github.com/JulianRodriguezLargo/gran-premio-montecarlo/releases/latest)** · no necesita instalar Python
 
 Proyecto final de **Modelos y Simulación** · Ingeniería de Sistemas · Noveno semestre · 2026
 
@@ -32,10 +35,11 @@ Proyecto final de **Modelos y Simulación** · Ingeniería de Sistemas · Noveno
 | **Integrantes** | Samuel Serrano Riascos · Samantha Elena De Aguas Sabalza · Julián Andrés Rodríguez Largo |
 | **Tipo de simulación** | Monte Carlo · modelo estocástico, dinámico y de tiempo discreto (paso de 1 segundo) |
 | **Tecnología** | Python 3 · Pygame 2 · servidor web de la biblioteca estándar · HTML/CSS/JavaScript |
+| **Documento de alcance** | [docs/documento_de_alcance.pdf](docs/documento_de_alcance.pdf) |
 
 > [!TIP]
-> **Inicio rápido (Windows):** instalar Python 3.9 o superior marcando la casilla *Add Python to PATH* y hacer doble
-> clic en `ejecutar_windows.bat`. También se puede usar `GranPremioMonteCarlo.exe`, que no necesita Python.
+> **Inicio rápido (Windows):** descargar `GranPremioMonteCarlo.exe` desde [Releases](https://github.com/JulianRodriguezLargo/gran-premio-montecarlo/releases/latest) y abrirlo con doble
+> clic; no necesita Python. Con Python 3.9 o superior, hacer doble clic en `ejecutar_windows.bat`.
 > Todos los detalles están en [Instalación y ejecución](#12-instalación-y-ejecución).
 
 ---
@@ -140,6 +144,9 @@ cada caballo según la distancia y el clima, la valide con un cálculo teórico 
 videojuego.
 
 ### Objetivos específicos y dónde se cumplen
+
+Son los objetivos del [documento de alcance](docs/documento_de_alcance.pdf); la última columna indica qué parte del
+programa cumple cada uno.
 
 | | Objetivo específico | Dónde se cumple en el programa |
 |---|---|---|
@@ -1408,6 +1415,7 @@ gran-premio-montecarlo/
 ├── .github/workflows/      crea el .exe automáticamente en GitHub
 ├── docs/
 │   ├── capturas/           imágenes de este documento
+│   ├── documento_de_alcance.pdf  documento de alcance del proyecto
 │   ├── informe_ejemplo.pdf informe generado por el programa
 │   └── generar_figuras.py  figuras del documento de alcance
 ├── LICENSE
@@ -1443,7 +1451,10 @@ Repositorio: <https://github.com/JulianRodriguezLargo/gran-premio-montecarlo>
 
 ### Opción A — Ejecutable para Windows (sin instalar Python)
 
-Doble clic en `GranPremioMonteCarlo.exe`. El ejecutable se crea con `crear_exe.bat` o desde GitHub (ver abajo).
+1. En la sección [Releases](https://github.com/JulianRodriguezLargo/gran-premio-montecarlo/releases/latest) del repositorio, en *Assets*, descargar `GranPremioMonteCarlo.exe`.
+2. Abrirlo con doble clic. No hace falta instalar nada.
+
+El ejecutable también se puede crear con `crear_exe.bat` o desde GitHub (ver abajo).
 
 ### Opción B — Windows con Python
 
@@ -1604,7 +1615,7 @@ tener a mano la apuesta manual como plan B.
 
 ## 14. Alcance y limitaciones
 
-### Lo que incluye (según el documento de alcance)
+### Lo que incluye (según el [documento de alcance](docs/documento_de_alcance.pdf))
 
 | | Componente | Estado |
 |---|---|:---:|

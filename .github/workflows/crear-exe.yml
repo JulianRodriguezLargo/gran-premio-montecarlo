@@ -1,0 +1,39 @@
+# Crea GranPremioMonteCarlo.exe en un servidor de GitHub con Windows.
+# - Pestaña "Actions" > "Crear .exe para Windows" > "Run workflow": el .exe queda en "Artifacts".
+# - Al publicar un release (por ejemplo v1.0), el .exe se adjunta solo al release.
+name: Crear .exe para Windows
+
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar dependencias
+        run: python -m pip install --upgrade pip pyinstaller pygame
+      - name: Crear el .exe
+        run: >
+          python -m PyInstaller --noconfirm --clean --onefile --windowed
+          --name GranPremioMonteCarlo --icon icono.ico
+          --add-data "salon.html;." --add-data "icono.png;."
+          --exclude-module pkg_resources main.py
+      - name: Guardar el .exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: GranPremioMonteCarlo-windows
+          path: dist/GranPremioMonteCarlo.exe
+      - name: Adjuntar al release
+        if: github.event_name == 'release'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/GranPremioMonteCarlo.exe

@@ -306,9 +306,28 @@ inicial, la **semilla**:
   verifique un experimento;
 - con **otra semilla** salen otros números aleatorios y los resultados cambian un poco, dentro del margen de error.
 
-El laboratorio usa por defecto la **semilla 2026** (el año del proyecto), y con ella se obtuvieron todos los números de
-este documento. El botón **Nueva semilla** permite comprobar que las conclusiones se mantienen con otros números
-aleatorios. Las cuotas de la casa usan una semilla fija propia, para que sean iguales en cada ejecución.
+**Una forma sencilla de verlo:** la semilla es como la forma de barajar un mazo de cartas. Si dos personas barajan
+exactamente de la misma forma, les salen las mismas cartas en el mismo orden; si barajan de otra forma, el orden cambia,
+pero las cartas siguen siendo las mismas y las probabilidades no cambian. La semilla **no elige al ganador ni
+"arregla" el resultado**: solo fija la secuencia de números al azar para que el experimento se pueda repetir.
+
+```python
+import random
+
+random.Random(2026).random(), random.Random(2026).random()   # (0.1191..., 0.1191...): misma semilla, mismo número
+random.Random(7).random()                                    # 0.3238...: otra semilla, otro número
+```
+
+| Situación | Qué pasa |
+|---|---|
+| Se usa la **semilla 2026** en dos computadores distintos | Salen exactamente los mismos resultados: cualquiera puede verificar los números de este documento. |
+| Se pulsa **Nueva semilla** | Salen otras carreras y los porcentajes cambian un poco, siempre dentro del margen de error; las conclusiones se mantienen. |
+| Se juega una carrera en el **modo juego** o en el **modo salón** | No se usa semilla fija: cada carrera es distinta, como en la vida real. |
+
+El laboratorio usa por defecto la **semilla 2026** (el año del proyecto, sin ningún significado especial), y con ella se
+obtuvieron todos los números de este documento. El botón **Nueva semilla** permite comprobar que las conclusiones se
+mantienen con otros números aleatorios. Las cuotas de la casa usan una semilla fija propia, para que sean iguales en
+cada ejecución.
 
 ### Dónde se usa el método
 
